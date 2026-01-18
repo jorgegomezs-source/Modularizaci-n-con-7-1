@@ -1,0 +1,70 @@
+// GRID - Sistema de grilla y contenedor
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-lg;
+
+  @include media-tablet {
+    max-width: 768px;
+    padding: 0 $spacing-md;
+  }
+
+  @include media-mobile {
+    max-width: 100%;
+    padding: 0 $spacing-md;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: $spacing-lg;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+  @include media-tablet {
+    grid-template-columns: repeat(2, 1fr);
+    gap: $spacing-md;
+  }
+
+  @include media-mobile {
+    grid-template-columns: 1fr;
+    gap: $spacing-md;
+  }
+
+  // Modificador para 3 columnas
+  &--3cols {
+    grid-template-columns: repeat(3, 1fr);
+
+    @include media-tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include media-mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // Modificador para 4 columnas
+  &--4cols {
+    grid-template-columns: repeat(4, 1fr);
+
+    @include media-tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include media-mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.grid__item {
+  &--span-2 {
+    grid-column: span 2;
+
+    @include media-mobile {
+      grid-column: span 1;
+    }
+  }
+}

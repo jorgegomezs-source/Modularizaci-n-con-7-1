@@ -1,0 +1,208 @@
+// COURSE-CARD - Componente tarjeta de curso (BEM)
+
+.course-card {
+  background-color: $white;
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  @include box-shadow-md;
+  @include transition;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  &:hover {
+    @include box-shadow-lg;
+    transform: translateY(-4px);
+  }
+
+  @include media-mobile {
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+// Bloque: imagen
+.course-card__image-container {
+  position: relative;
+  overflow: hidden;
+  background-color: $gray-medium;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+
+.course-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  @include transition;
+
+  .course-card:hover & {
+    transform: scale(1.05);
+  }
+}
+
+// Bloque: etiqueta
+.course-card__tag {
+  position: absolute;
+  top: $spacing-md;
+  right: $spacing-md;
+  padding: $spacing-xs $spacing-md;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  border-radius: $border-radius-sm;
+  text-transform: uppercase;
+  background-color: $accent-color;
+  color: $white;
+  z-index: 10;
+
+  // Modificador: nuevo
+  &--new {
+    background-color: $success-color;
+  }
+
+  // Modificador: destacado
+  &--featured {
+    background-color: $primary-color;
+  }
+
+  // Modificador: advertencia
+  &--warning {
+    background-color: $warning-color;
+    color: $secondary-color;
+  }
+}
+
+// Bloque: contenido
+.course-card__content {
+  padding: $spacing-lg;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.course-card__title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-md;
+  color: $secondary-color;
+  @include line-clamp(2);
+}
+
+.course-card__description {
+  font-size: $font-size-sm;
+  color: $secondary-light;
+  margin-bottom: $spacing-lg;
+  @include line-clamp(3);
+  flex: 1;
+}
+
+// Bloque: metadata
+.course-card__meta {
+  display: flex;
+  gap: $spacing-lg;
+  margin-bottom: $spacing-lg;
+  font-size: $font-size-sm;
+  color: $secondary-lighter;
+  padding-bottom: $spacing-md;
+  border-bottom: 1px solid $border-color;
+}
+
+.course-card__meta-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+
+  &--duration {
+    &::before {
+      content: '⏱';
+    }
+  }
+
+  &--level {
+    &::before {
+      content: '📊';
+    }
+  }
+
+  &--rating {
+    &::before {
+      content: '⭐';
+    }
+  }
+}
+
+// Bloque: precio
+.course-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-lg;
+}
+
+.course-card__price-current {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $accent-color;
+}
+
+.course-card__price-original {
+  font-size: $font-size-sm;
+  color: $secondary-lighter;
+  text-decoration: line-through;
+}
+
+.course-card__discount {
+  background-color: $danger-color;
+  color: $white;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $border-radius-sm;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+}
+
+// Bloque: botón
+.course-card__button {
+  width: 100%;
+  @extend .button;
+  @extend .button--primary;
+  margin-top: auto;
+
+  &--secondary {
+    @extend .button--secondary;
+  }
+
+  &--outline {
+    background-color: transparent;
+    border: 2px solid $primary-color;
+    color: $primary-color;
+
+    &:hover {
+      background-color: $primary-light;
+    }
+  }
+}
+
+// Variantes del card
+.course-card--featured {
+  border: 2px solid $accent-color;
+
+  .course-card__tag {
+    top: $spacing-sm;
+    right: $spacing-sm;
+  }
+}
+
+.course-card--compact {
+  .course-card__content {
+    padding: $spacing-md;
+  }
+
+  .course-card__title {
+    font-size: $font-size-base;
+  }
+
+  .course-card__description {
+    display: none;
+  }
+}

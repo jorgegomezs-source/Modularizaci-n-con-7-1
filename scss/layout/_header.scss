@@ -1,0 +1,66 @@
+// HEADER - Estilos del encabezado
+
+.header {
+  background-color: $white;
+  border-bottom: $border-width solid $border-color;
+  padding: $spacing-md 0;
+  @include box-shadow-subtle;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  @include media-mobile {
+    padding: $spacing-sm 0;
+  }
+}
+
+.header__container {
+  @extend .container;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header__logo {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $primary-color;
+  @include transition;
+
+  &:hover {
+    color: $primary-dark;
+    text-decoration: none;
+  }
+}
+
+.header__nav {
+  display: flex;
+  gap: $spacing-xl;
+  list-style: none;
+
+  @include media-mobile {
+    gap: $spacing-md;
+  }
+}
+
+.header__nav-link {
+  color: $secondary-color;
+  font-weight: $font-weight-medium;
+  @include transition;
+
+  &:hover {
+    color: $primary-color;
+    text-decoration: none;
+  }
+
+  &--active {
+    color: $primary-color;
+    border-bottom: 2px solid $primary-color;
+  }
+}
+
+.header__actions {
+  display: flex;
+  gap: $spacing-md;
+  align-items: center;
+}

@@ -1,0 +1,198 @@
+// PROFILE - Componente perfil de usuario (BEM)
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+  padding: $spacing-md;
+  background-color: $white;
+  border-radius: $border-radius-lg;
+  @include box-shadow-subtle;
+
+  @include media-mobile {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+// Bloque: avatar
+.profile__avatar {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.profile__avatar-image {
+  width: 80px;
+  height: 80px;
+  border-radius: $border-radius-full;
+  object-fit: cover;
+  border: 3px solid $primary-color;
+
+  @include media-mobile {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+.profile__avatar-status {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: $border-radius-full;
+  background-color: $success-color;
+  border: 2px solid $white;
+
+  &--offline {
+    background-color: $secondary-lighter;
+  }
+
+  &--busy {
+    background-color: $warning-color;
+  }
+}
+
+// Bloque: información
+.profile__info {
+  flex: 1;
+
+  @include media-mobile {
+    width: 100%;
+  }
+}
+
+.profile__name {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $secondary-color;
+  margin-bottom: $spacing-xs;
+}
+
+.profile__role {
+  font-size: $font-size-sm;
+  color: $secondary-light;
+  margin-bottom: $spacing-sm;
+}
+
+.profile__bio {
+  font-size: $font-size-sm;
+  color: $secondary-lighter;
+  @include line-clamp(2);
+}
+
+// Bloque: estadísticas
+.profile__stats {
+  display: flex;
+  gap: $spacing-lg;
+  margin: $spacing-md 0;
+  padding: $spacing-md 0;
+  border-top: 1px solid $border-color;
+  border-bottom: 1px solid $border-color;
+
+  @include media-mobile {
+    gap: $spacing-md;
+    justify-content: space-around;
+  }
+}
+
+.profile__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-xs;
+
+  &-value {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $primary-color;
+  }
+
+  &-label {
+    font-size: $font-size-xs;
+    color: $secondary-lighter;
+    text-transform: uppercase;
+  }
+}
+
+// Bloque: acciones
+.profile__actions {
+  display: flex;
+  gap: $spacing-sm;
+  flex-wrap: wrap;
+
+  @include media-mobile {
+    width: 100%;
+
+    .button {
+      flex: 1;
+    }
+  }
+}
+
+// Bloque: skills
+.profile__skills {
+  margin-top: $spacing-md;
+}
+
+.profile__skills-title {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  color: $secondary-color;
+  margin-bottom: $spacing-sm;
+}
+
+.profile__skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  list-style: none;
+}
+
+.profile__skill-tag {
+  display: inline-block;
+  padding: $spacing-xs $spacing-md;
+  background-color: $primary-light;
+  color: $primary-color;
+  border-radius: $border-radius-full;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  @include transition;
+
+  &:hover {
+    background-color: $primary-color;
+    color: $white;
+  }
+}
+
+// Variantes
+.profile--compact {
+  gap: $spacing-md;
+  padding: $spacing-md;
+
+  .profile__avatar-image {
+    width: 64px;
+    height: 64px;
+  }
+
+  .profile__name {
+    font-size: $font-size-base;
+  }
+
+  .profile__stats {
+    display: none;
+  }
+
+  .profile__skills {
+    display: none;
+  }
+}
+
+.profile--vertical {
+  flex-direction: column;
+  text-align: center;
+
+  .profile__info {
+    width: 100%;
+  }
+}

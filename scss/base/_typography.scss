@@ -1,0 +1,52 @@
+// TYPOGRAPHY - Estilos tipográficos
+
+h1 {
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+}
+
+h2 {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+}
+
+h3 {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+}
+
+h4 {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+}
+
+h5 {
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+}
+
+h6 {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  text-transform: uppercase;
+}
+
+// Textos con semántica
+strong, .text--strong {
+  font-weight: $font-weight-bold;
+}
+
+em, .text--emphasis {
+  font-style: italic;
+}
+
+small, .text--small {
+  font-size: $font-size-sm;
+}
+
+code {
+  font-family: $font-mono;
+  background-color: $gray-light;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $border-radius-sm;
+}

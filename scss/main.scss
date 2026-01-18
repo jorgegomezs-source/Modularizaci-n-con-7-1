@@ -1,0 +1,17 @@
+// 1. ABSTRACTS: Configuraciones que no generan CSS directo
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+
+// 2. BASE: Estilos globales y reseteo
+@import 'base/reset';
+@import 'base/typography';
+
+// 3. LAYOUT: Estructura de la página
+@import 'layout/grid';
+@import 'layout/header';
+@import 'layout/footer';
+
+// 4. COMPONENTS: Elementos independientes (Metodología BEM)
+@import 'components/course-card';
+@import 'components/buttons';
+@import 'components/profile';

@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixel Perfect Studio - BEM & SCSS Architecture</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <style>
+      /* Estilos temporales para visualización */
+      section {
+        padding: 4rem 0;
+        border-bottom: 1px solid #eee;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 3rem;
+        color: #333;
+      }
+
+      .section-subtitle {
+        text-align: center;
+        font-size: 1.125rem;
+        color: #666;
+        margin-bottom: 2rem;
+      }
+
+      .example-grid {
+        display: grid;
+        gap: 2rem;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header__container">
+        <a href="#" class="header__logo">Pixel Perfect Studio</a>
+        <nav>
+          <ul class="header__nav">
+            <li>
+              <a
+                href="#buttons"
+                class="header__nav-link header__nav-link--active"
+                >Inicio</a
+              >
+            </li>
+            <li><a href="#cards" class="header__nav-link">Cursos</a></li>
+            <li><a href="#profiles" class="header__nav-link">Equipo</a></li>
+            <li><a href="#footer" class="header__nav-link">Contacto</a></li>
+          </ul>
+        </nav>
+        <div class="header__actions">
+          <button class="button button--primary button--small">Ingresar</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- SECCIÓN: BOTONES -->
+      <section id="buttons">
+        <div class="container">
+          <h2 class="section-title">Componente: Button (BEM)</h2>
+          <p class="section-subtitle">
+            Diferentes variantes y estados del componente botón
+          </p>
+
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+              gap: 2rem;
+              margin-bottom: 3rem;
+            "
+          >
+            <div>
+              <h4 style="margin-bottom: 1rem; color: #333">
+                Variantes de Color
+              </h4>
+              <div style="display: flex; flex-direction: column; gap: 1rem">
+                <button class="button button--primary">Primary Button</button>
+                <button class="button button--secondary">
+                  Secondary Button
+                </button>
+                <button class="button button--success">Success Button</button>
+                <button class="button button--danger">Danger Button</button>
+              </div>
+            </div>
+
+            <div>
+              <h4 style="margin-bottom: 1rem; color: #333">Tamaños</h4>
+              <div style="display: flex; flex-direction: column; gap: 1rem">
+                <button class="button button--primary button--small">
+                  Small Button
+                </button>
+                <button class="button button--primary">Default Button</button>
+                <button class="button button--primary button--large">
+                  Large Button
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <h4 style="margin-bottom: 1rem; color: #333">
+                Estados Especiales
+              </h4>
+              <div style="display: flex; flex-direction: column; gap: 1rem">
+                <button class="button button--primary button--full">
+                  Full Width
+                </button>
+                <button class="button button--primary" disabled>
+                  Disabled Button
+                </button>
+                <button class="button button--primary button--loading">
+                  Loading...
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <h4 style="margin-bottom: 1rem; color: #333">Grupo de Botones</h4>
+          <div class="button-group">
+            <button class="button button--primary">Guardar</button>
+            <button class="button button--secondary">Cancelar</button>
+            <button class="button button--danger">Eliminar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: COURSE CARDS -->
+      <section id="cards">
+        <div class="container">
+          <h2 class="section-title">Componente: Course Card (BEM)</h2>
+          <p class="section-subtitle">
+            Tarjetas de cursos con diferentes configuraciones
+          </p>
+
+          <div class="example-grid">
+            <!-- Card 1: Básico -->
+            <article class="course-card">
+              <div class="course-card__image-container">
+                <img
+                  src="https://via.placeholder.com/400x225/4A90E2/ffffff?text=Desarrollo+Web"
+                  alt="Desarrollo Web"
+                  class="course-card__image"
+                />
+                <span class="course-card__tag course-card__tag--new"
+                  >Nuevo</span
+                >
+              </div>
+              <div class="course-card__content">
+                <h3 class="course-card__title">Desarrollo Web Moderno</h3>
+                <div class="course-card__meta">
+                  <div
+                    class="course-card__meta-item course-card__meta-item--duration"
+                  >
+                    24 horas
+                  </div>
+                  <div
+                    class="course-card__meta-item course-card__meta-item--level"
+                  >
+                    Intermedio
+                  </div>
+                  <div
+                    class="course-card__meta-item course-card__meta-item--rating"
+                  >
+                    4.8 (230)
+                  </div>
+                </div>
+                <p class="course-card__description">
+                  Aprende las tecnologías web más actuales: HTML5, CSS3,
+                  JavaScript y React. Crea proyectos profesionales desde cero.
+                </p>
+                <button
+                  class="course-card__button course-card__button--primary"
+                >
+                  Ver curso
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 2: Con descuento -->
+            <article class="course-card course-card--featured">
+              <div class="course-card__image-container">
+                <img
+                  src="https://via.placeholder.com/400x225/F5A623/ffffff?text=SASS+y+BEM"
+                  alt="SASS y BEM"
+                  class="course-card__image"
+                />
+                <span class="course-card__tag course-card__tag--featured"
+                  >Destacado</span
+                >
+              </div>
+              <div class="course-card__content">
+                <h3 class="course-card__title">Arquitectura de Estilos Pro</h3>
+                <div class="course-card__price">
+                  <span class="course-card__price-current">$49</span>
+                  <span class="course-card__price-original">$99</span>
+                  <span class="course-card__discount">-50%</span>
+                </div>
+                <div class="course-card__meta">
+                  <div
+                    class="course-card__meta-item course-card__meta-item--duration"
+                  >
+                    18 horas
+                  </div>
+                  <div
+                    class="course-card__meta-item course-card__meta-item--level"
+                  >
+                    Avanzado
+                  </div>
+                </div>
+                <p class="course-card__description">
+                  Domina SASS, BEM y las mejores prácticas en arquitectura CSS.
+                  Crea sistemas de diseño escalables.
+                </p>
+                <button
+                  class="course-card__button course-card__button--primary"
+                >
+                  Inscribirse
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 3: Compacto -->
+            <article class="course-card course-card--compact">
+              <div class="course-card__image-container">
+                <img
+                  src="https://via.placeholder.com/400x225/27AE60/ffffff?text=JavaScript+Avanzado"
+                  alt="JavaScript"
+                  class="course-card__image"
+                />
+                <span class="course-card__tag course-card__tag--warning"
+                  >Popular</span
+                >
+              </div>
+              <div class="course-card__content">
+                <h3 class="course-card__title">JavaScript Avanzado</h3>
+                <div class="course-card__meta">
+                  <div
+                    class="course-card__meta-item course-card__meta-item--duration"
+                  >
+                    32 horas
+                  </div>
+                  <div
+                    class="course-card__meta-item course-card__meta-item--level"
+                  >
+                    Avanzado
+                  </div>
+                </div>
+                <button
+                  class="course-card__button course-card__button--outline"
+                >
+                  Detalles
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <h4 style="margin-top: 3rem; margin-bottom: 2rem; color: #333">
+            Grilla de Cursos
+          </h4>
+          <div class="grid grid--3cols">
+            <article class="course-card">
+              <div class="course-card__image-container">
+                <img
+                  src="https://via.placeholder.com/400x225/E74C3C/ffffff?text=React"
+                  alt="React"
+                  class="course-card__image"
+                />
+                <span class="course-card__tag course-card__tag--new"
+                  >Nuevo</span
+                >
+              </div>
+              <div class="course-card__content">
+                <h3 class="course-card__title">React desde Cero</h3>
+                <p class="course-card__description">
+                  Componentes, hooks y state management.
+                </p>
+                <button class="course-card__button">Ver curso</button>
+              </div>
+            </article>
+
+            <article class="course-card">
+              <div class="course-card__image-container">
+                <img
+                  src="https://via.placeholder.com/400x225/3498DB/ffffff?text=Node.js"
+                  alt="Node.js"
+                  class="course-card__image"
+                />
+                <span class="course-card__tag course-card__tag--featured"
+                  >Destacado</span
+                >
+              </div>
+              <div class="course-card__content">
+                <h3 class="course-card__title">Backend con Node.js</h3>
+                <p class="course-card__description">
+                  APIs REST, bases de datos y autenticación.
+                </p>
+                <button class="course-card__button">Ver curso</button>
+              </div>
+            </article>
+
+            <article class="course-card">
+              <div class="course-card__image-container">
+                <img
+                  src="https://via.placeholder.com/400x225/9B59B6/ffffff?text=TypeScript"
+                  alt="TypeScript"
+                  class="course-card__image"
+                />
+                <span class="course-card__tag course-card__tag--new"
+                  >Nuevo</span
+                >
+              </div>
+              <div class="course-card__content">
+                <h3 class="course-card__title">TypeScript Pro</h3>
+                <p class="course-card__description">
+                  Tipado fuerte y patrones avanzados.
+                </p>
+                <button class="course-card__button">Ver curso</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: PROFILE CARDS -->
+      <section id="profiles">
+        <div class="container">
+          <h2 class="section-title">Componente: Profile (BEM)</h2>
+          <p class="section-subtitle">
+            Perfiles de usuario con diferentes layouts
+          </p>
+
+          <!-- Profile Horizontal -->
+          <h4 style="margin-bottom: 2rem; color: #333">Perfil Horizontal</h4>
+          <div class="profile">
+            <div class="profile__avatar">
+              <img
+                src="https://via.placeholder.com/80/4A90E2/ffffff?text=María"
+                alt="María García"
+                class="profile__avatar-image"
+              />
+              <div class="profile__avatar-status profile__avatar-status"></div>
+            </div>
+            <div class="profile__info">
+              <h3 class="profile__name">María García</h3>
+              <p class="profile__role">Diseñadora UX/UI Senior</p>
+              <p class="profile__bio">
+                Especialista en diseño de interfaces modernas y accesibles. 5+
+                años de experiencia.
+              </p>
+            </div>
+            <div class="profile__stats">
+              <div class="profile__stat">
+                <div class="profile__stat-value">24</div>
+                <div class="profile__stat-label">Proyectos</div>
+              </div>
+              <div class="profile__stat">
+                <div class="profile__stat-value">4.9</div>
+                <div class="profile__stat-label">Rating</div>
+              </div>
+              <div class="profile__stat">
+                <div class="profile__stat-value">156</div>
+                <div class="profile__stat-label">Clientes</div>
+              </div>
+            </div>
+            <div class="profile__actions">
+              <button class="button button--primary">Seguir</button>
+              <button class="button button--secondary">Mensaje</button>
+            </div>
+          </div>
+
+          <!-- Profile Vertical -->
+          <h4 style="margin-top: 3rem; margin-bottom: 2rem; color: #333">
+            Perfil Vertical (Equipo)
+          </h4>
+          <div class="grid grid--4cols">
+            <div class="profile profile--vertical">
+              <div class="profile__avatar">
+                <img
+                  src="https://via.placeholder.com/80/4A90E2/ffffff?text=Juan"
+                  alt="Juan López"
+                  class="profile__avatar-image"
+                />
+                <div
+                  class="profile__avatar-status profile__avatar-status"
+                ></div>
+              </div>
+              <div class="profile__info">
+                <h3 class="profile__name">Juan López</h3>
+                <p class="profile__role">Frontend Developer</p>
+              </div>
+              <div class="profile__skills">
+                <ul class="profile__skills-list">
+                  <li><span class="profile__skill-tag">React</span></li>
+                  <li><span class="profile__skill-tag">Vue</span></li>
+                  <li><span class="profile__skill-tag">SCSS</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="profile profile--vertical">
+              <div class="profile__avatar">
+                <img
+                  src="https://via.placeholder.com/80/F5A623/ffffff?text=Carlos"
+                  alt="Carlos Ruiz"
+                  class="profile__avatar-image"
+                />
+                <div
+                  class="profile__avatar-status profile__avatar-status--offline"
+                ></div>
+              </div>
+              <div class="profile__info">
+                <h3 class="profile__name">Carlos Ruiz</h3>
+                <p class="profile__role">Backend Developer</p>
+              </div>
+              <div class="profile__skills">
+                <ul class="profile__skills-list">
+                  <li><span class="profile__skill-tag">Node.js</span></li>
+                  <li><span class="profile__skill-tag">Python</span></li>
+                  <li><span class="profile__skill-tag">SQL</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="profile profile--vertical">
+              <div class="profile__avatar">
+                <img
+                  src="https://via.placeholder.com/80/27AE60/ffffff?text=Elena"
+                  alt="Elena Martínez"
+                  class="profile__avatar-image"
+                />
+                <div
+                  class="profile__avatar-status profile__avatar-status--busy"
+                ></div>
+              </div>
+              <div class="profile__info">
+                <h3 class="profile__name">Elena Martínez</h3>
+                <p class="profile__role">Product Manager</p>
+              </div>
+              <div class="profile__skills">
+                <ul class="profile__skills-list">
+                  <li><span class="profile__skill-tag">Figma</span></li>
+                  <li><span class="profile__skill-tag">Analytics</span></li>
+                  <li><span class="profile__skill-tag">Agile</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="profile profile--vertical">
+              <div class="profile__avatar">
+                <img
+                  src="https://via.placeholder.com/80/9B59B6/ffffff?text=Sofia"
+                  alt="Sofía Chen"
+                  class="profile__avatar-image"
+                />
+                <div
+                  class="profile__avatar-status profile__avatar-status"
+                ></div>
+              </div>
+              <div class="profile__info">
+                <h3 class="profile__name">Sofía Chen</h3>
+                <p class="profile__role">DevOps Engineer</p>
+              </div>
+              <div class="profile__skills">
+                <ul class="profile__skills-list">
+                  <li><span class="profile__skill-tag">Docker</span></li>
+                  <li><span class="profile__skill-tag">Kubernetes</span></li>
+                  <li><span class="profile__skill-tag">AWS</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Compacto -->
+          <h4 style="margin-top: 3rem; margin-bottom: 2rem; color: #333">
+            Perfil Compacto
+          </h4>
+          <div class="grid">
+            <div class="profile profile--compact">
+              <div class="profile__avatar">
+                <img
+                  src="https://via.placeholder.com/64/4A90E2/ffffff?text=User"
+                  alt="Usuario"
+                  class="profile__avatar-image"
+                />
+              </div>
+              <div class="profile__info">
+                <h3 class="profile__name">John Developer</h3>
+                <p class="profile__role">Senior Developer</p>
+              </div>
+              <div class="profile__actions">
+                <button class="button button--primary button--small">
+                  Perfil
+                </button>
+              </div>
+            </div>
+
+            <div class="profile profile--compact">
+              <div class="profile__avatar">
+                <img
+                  src="https://via.placeholder.com/64/F5A623/ffffff?text=Dev"
+                  alt="Desarrollador"
+                  class="profile__avatar-image"
+                />
+              </div>
+              <div class="profile__info">
+                <h3 class="profile__name">Sarah Designer</h3>
+                <p class="profile__role">UX Designer</p>
+              </div>
+              <div class="profile__actions">
+                <button class="button button--primary button--small">
+                  Perfil
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: GRID LAYOUT -->
+      <section>
+        <div class="container">
+          <h2 class="section-title">Sistema de Grid (Responsive)</h2>
+          <p class="section-subtitle">
+            Grillas flexibles que se adaptan a cualquier pantalla
+          </p>
+
+          <h4 style="margin-bottom: 2rem; color: #333">
+            Grid Auto (Mínimo 300px)
+          </h4>
+          <div class="grid" style="margin-bottom: 3rem">
+            <div
+              style="
+                background: #e8f1ff;
+                padding: 2rem;
+                border-radius: 8px;
+                text-align: center;
+              "
+            >
+              Elemento 1
+            </div>
+            <div
+              style="
+                background: #e8f1ff;
+                padding: 2rem;
+                border-radius: 8px;
+                text-align: center;
+              "
+            >
+              Elemento 2
+            </div>
+            <div
+              style="
+                background: #e8f1ff;
+                padding: 2rem;
+                border-radius: 8px;
+                text-align: center;
+              "
+            >
+              Elemento 3
+            </div>
+            <div
+              style="
+                background: #e8f1ff;
+                padding: 2rem;
+                border-radius: 8px;
+                text-align: center;
+              "
+            >
+              Elemento 4
+            </div>
+          </div>
+
+          <h4 style="margin-bottom: 2rem; color: #333">Grid 3 Columnas</h4>
+          <div class="grid grid--3cols">
+            <div
+              style="
+                background: #fff3e0;
+                padding: 2rem;
+                border-radius: 8px;
+                text-align: center;
+              "
+            >
+              Columna 1
+            </div>
+            <div
+              style="
+                background: #fff3e0;
+                padding: 2rem;
+                border-radius: 8px;
+                text-align: center;
+              "
+            >
+              Columna 2
+            </div>
+            <div
+              style="
+                background: #fff3e0;
+                padding: 2rem;
+                border-radius: 8px;
+                text-align: center;
+              "
+            >
+              Columna 3
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="footer">
+      <div class="footer__container">
+        <div class="footer__grid">
+          <div>
+            <h4 class="footer__section-title">Sobre Nosotros</h4>
+            <ul class="footer__links">
+              <li><a href="#" class="footer__link">Quiénes somos</a></li>
+              <li><a href="#" class="footer__link">Nuestra misión</a></li>
+              <li><a href="#" class="footer__link">Blog</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer__section-title">Cursos</h4>
+            <ul class="footer__links">
+              <li><a href="#" class="footer__link">Desarrollo Web</a></li>
+              <li><a href="#" class="footer__link">Diseño</a></li>
+              <li><a href="#" class="footer__link">Backend</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer__section-title">Comunidad</h4>
+            <ul class="footer__links">
+              <li><a href="#" class="footer__link">Foro</a></li>
+              <li><a href="#" class="footer__link">Eventos</a></li>
+              <li><a href="#" class="footer__link">Mentores</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer__section-title">Legal</h4>
+            <ul class="footer__links">
+              <li><a href="#" class="footer__link">Privacidad</a></li>
+              <li><a href="#" class="footer__link">Términos</a></li>
+              <li><a href="#" class="footer__link">Contacto</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__divider">
+          <div class="footer__credit">
+            <span
+              >&copy; 2024 Pixel Perfect Studio. Todos los derechos
+              reservados.</span
+            >
+            <ul class="footer__social">
+              <li>
+                <a href="#" class="footer__social-link" title="Twitter">𝕏</a>
+              </li>
+              <li>
+                <a href="#" class="footer__social-link" title="LinkedIn">in</a>
+              </li>
+              <li>
+                <a href="#" class="footer__social-link" title="GitHub">⚡</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

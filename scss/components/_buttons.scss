@@ -1,0 +1,120 @@
+// BUTTONS - Componente botón (BEM)
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-lg;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  border-radius: $border-radius-md;
+  border: $border-width solid transparent;
+  cursor: pointer;
+  @include transition;
+
+  // Variante primaria
+  &--primary {
+    background-color: $primary-color;
+    color: $white;
+
+    &:hover {
+      background-color: $primary-dark;
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    &:disabled {
+      background-color: $gray-dark;
+      cursor: not-allowed;
+    }
+  }
+
+  // Variante secundaria
+  &--secondary {
+    background-color: transparent;
+    color: $primary-color;
+    border-color: $primary-color;
+
+    &:hover {
+      background-color: $primary-light;
+    }
+
+    &:disabled {
+      color: $gray-dark;
+      border-color: $gray-dark;
+      cursor: not-allowed;
+    }
+  }
+
+  // Variante éxito
+  &--success {
+    background-color: $success-color;
+    color: $white;
+
+    &:hover {
+      background-color: darken($success-color, 10%);
+    }
+  }
+
+  // Variante peligro
+  &--danger {
+    background-color: $danger-color;
+    color: $white;
+
+    &:hover {
+      background-color: darken($danger-color, 10%);
+    }
+  }
+
+  // Tamaño pequeño
+  &--small {
+    padding: $spacing-sm $spacing-md;
+    font-size: $font-size-sm;
+  }
+
+  // Tamaño grande
+  &--large {
+    padding: $spacing-lg $spacing-2xl;
+    font-size: $font-size-lg;
+  }
+
+  // Ancho completo
+  &--full {
+    width: 100%;
+  }
+
+  // Con ícono
+  &--icon {
+    padding: $spacing-md;
+    border-radius: $border-radius-full;
+
+    &.button--primary {
+      background-color: $primary-color;
+
+      &:hover {
+        background-color: $primary-dark;
+      }
+    }
+  }
+
+  // Estado loading
+  &--loading {
+    pointer-events: none;
+    opacity: 0.7;
+  }
+}
+
+// Grupo de botones
+.button-group {
+  display: inline-flex;
+  gap: $spacing-sm;
+  flex-wrap: wrap;
+
+  @include media-mobile {
+    width: 100%;
+    flex-direction: column;
+  }
+}
