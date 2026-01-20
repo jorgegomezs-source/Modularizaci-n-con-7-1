@@ -1,4 +1,4 @@
-# ✨ Pixel Perfect Studio - Proyecto Completado
+# ✨ Modularización con 7-1 - Proyecto Completado
 
 ## 🎯 ¿Qué es este proyecto?
 
@@ -14,7 +14,7 @@ Un ejemplo **funcional y completo** que demuestra cómo organizar un proyecto CS
 ## 📁 Estructura del Proyecto
 
 ```
-pixel-perfect-project/
+Modularización con 7-1/
 │
 ├── 📄 README.md                           # Documentación principal
 ├── 📄 GUIA_BEM_SCSS.md                    # Guía práctica de BEM y SCSS

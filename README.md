@@ -1,4 +1,4 @@
-# 📐 Pixel Perfect Studio - BEM & SCSS Architecture
+# 📐 Modularización con 7-1 - BEM & SCSS Architecture
 
 Una demostración completa de una arquitectura escalable de CSS utilizando **BEM (Block Element Modifier)** y **SCSS**, con un sistema de carpetas bien organizado.
 

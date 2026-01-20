@@ -140,7 +140,7 @@ Un proyecto **funcional y educativo** que demuestra:
 ## 📁 Estructura Final del Proyecto
 
 ```
-pixel-perfect-project/
+Modularización con 7-1/
 │
 ├── 📚 DOCUMENTACIÓN (8 archivos .md)
 │   ├── README.md ....................... Documentación principal

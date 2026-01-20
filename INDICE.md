@@ -7,7 +7,7 @@ Guía de navegación completa del proyecto.
 ## 📂 ESTRUCTURA DEL PROYECTO
 
 ```
-pixel-perfect-project/
+Modularización con 7-1/
 │
 ├── 📄 DOCUMENTACIÓN (7 archivos)
 │   ├── README.md                      ← EMPIEZA AQUÍ
@@ -389,7 +389,7 @@ pixel-perfect-project/
 ## 🎯 MAPA MENTAL DEL PROYECTO
 
 ```
-PIXEL PERFECT STUDIO
+MODULARIZACIÓN CON 7-1
 │
 ├─ DOCUMENTACIÓN (7 archivos .md)
 │  ├─ README.md ................. EMPEZAR AQUÍ
